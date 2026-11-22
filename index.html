@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENEQUEST | Explore Biology</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172b4d;
+        }
+
+        header {
+            background: #101c36;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            background: #101c36;
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+
+        .section {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            text-align: left;
+        }
+
+        .card a {
+            color: #2865a6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #101c36;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h2>GENEQUEST</h2>
+        <div>
+            <a href="#about">About</a>
+            <a href="#explore">Explore</a>
+            <a href="#research">Research</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Explore the Science of Life.</h1>
+    <p>Discover genetics. Understand diseases.
+       Question the science shaping our future.</p>
+</section>
+
+<section class="section" id="about">
+    <h2>Welcome to GENEQUEST</h2>
+    <p>A student-led biology platform exploring genetics,
+       molecular biology and scientific discoveries.</p>
+</section>
+
+<section class="section" id="explore">
+    <h2>Explore Biology</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🧬 Genetics Lab</h3>
+            <p>Explore DNA, genes, mutations and inheritance.</p>
+            <a href="#research">Explore more →</a>
+        </div>
+
+        <div class="card">
+            <h3>🔬 Disease Explorer</h3>
+            <p>Understand the biology behind genetic disorders.</p>
+            <a href="#research">Explore more →</a>
+        </div>
+
+        <div class="card">
+            <h3>📚 Research Corner</h3>
+            <p>Discover scientific studies and breakthroughs.</p>
+            <a href="#research">Explore more →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="research">
+    <h2>Featured Project</h2>
+    <h3>Sickle Cell Disease: Understanding the Genetic Connection</h3>
+    <p>Explore how changes in DNA can influence haemoglobin
+       and affect red blood cells.</p>
+</section>
+
+<footer>
+    <p>GENEQUEST | Exploring Biology, One Question at a Time.</p>
+    <p>Student-led educational project</p>
+</footer>
+
+</body>
+</html>
