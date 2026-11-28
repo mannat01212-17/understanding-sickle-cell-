@@ -1,106 +1,244 @@
 
-<section id="inheritance">
-<h2>Understanding Genetic Inheritance</h2>
-<p>Sickle cell disease follows an autosomal recessive inheritance pattern. A person generally needs two copies of the HbS variant to have sickle cell disease.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENEQUEST | Explore Biology</title>
 
-<h3>Explore: How can it be inherited?</h3>
-<p>Imagine both parents carry one normal haemoglobin allele (A) and one sickle haemoglobin allele (S).</p>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<div class="cards">
-<div class="card">
-<h3>Parent 1</h3>
-<p>AS — Carrier</p>
-</div>
-<div class="card">
-<h3>Parent 2</h3>
-<p>AS — Carrier</p>
-</div>
-</div>
+        html {
+            scroll-behavior: smooth;
+        }
 
-<h3>Possible combinations</h3>
-<div class="cards">
-<div class="card">
-<h3>AA</h3>
-<p>25% — Neither sickle cell disease nor carrier status.</p>
-</div>
-<div class="card">
-<h3>AS</h3>
-<p>50% — Sickle cell trait (carrier).</p>
-</div>
-<div class="card">
-<h3>SS</h3>
-<p>25% — Sickle cell disease.</p>
-</div>
-</div>
-<h3>Interactive Punnett Square</h3>
-<p>Both parents have AS genotypes. Select a combination:</p>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172b4d;
+            line-height: 1.7;
+        }
 
-<div class="cards">
-<button onclick="showResult('AA')">A + A</button>
-<button onclick="showResult('AS')">A + S</button>
-<button onclick="showResult('SA')">S + A</button>
-<button onclick="showResult('SS')">S + S</button>
-</div>
+        header {
+            background: #101c36;
+            color: white;
+            padding: 22px 8%;
+        }
 
-<div class="card">
-<p id="gene-result">Select a combination.</p>
-</div>
-<p><strong>Important:</strong> These are probabilities for each pregnancy, not predictions of what will happen in a family. Other haemoglobin variants can also affect inheritance.</p>
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: #dce7f5;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #69dfc2;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #101c36, #174c62);
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #d4e6ef;
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .hero a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #69dfc2;
+            color: #102b3a;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            max-width: 700px;
+            margin: auto;
+            color: #53647a;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid #e4eaf1;
+            box-shadow: 0 8px 25px rgba(20, 40, 70, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #174c62;
+        }
+
+        .card p {
+            color: #53647a;
+        }
+
+        .featured {
+            background: #eaf3f5;
+        }
+
+        .project {
+            background: white;
+            max-width: 750px;
+            margin: 30px auto 0;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: left;
+        }
+
+        .project a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #126b79;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #101c36;
+            color: #dce7f5;
+            padding: 30px 8%;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero {
+                padding: 75px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h2>GENEQUEST</h2>
+        <div>
+            <a href="#about">About</a>
+            <a href="#explore">Explore</a>
+            <a href="#research">Research</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Explore the Science of Life.</h1>
+    <p>
+        Discover genetics. Understand diseases.
+        Question the science shaping our future.
+    </p>
+    <a href="#explore">Start Exploring</a>
 </section>
 
-<script>
-function showResult(cell) {
-const results = {
-AA: "AA — Neither sickle cell trait nor disease.",
-AS: "AS — Sickle cell trait.",
-SA: "AS — Sickle cell trait.",
-SS: "SS — Sickle cell disease."
-};
-
-document.getElementById("gene-result").innerText = results[cell];
-}
-</script>
-
-<section id="research">
-<h2>THE RESEARCH CORNER</h2>
-
-<p>Science is constantly evolving. Explore the discoveries, research and ideas that are helping us understand sickle cell disease.</p>
-
-<div class="cards">
-
-<div class="card">
-<h3>01. Understand the Science</h3>
-<p>Start with the basics. Discover how a change in DNA can affect haemoglobin and the human body.</p>
-<a href="https://www.cdc.gov/sickle-cell/about/" target="_blank">Explore CDC resources →</a>
-</div>
-
-<div class="card">
-<h3>02. Discover Gene Therapy</h3>
-<p>How can scientists use genetic technology to develop new treatments for inherited diseases?</p>
-<a href="https://www.nhlbi.nih.gov/health/sickle-cell-disease/treatment" target="_blank">Explore gene therapy →</a>
-</div>
-
-<div class="card">
-<h3>03. Explore Scientific Research</h3>
-<p>Discover ongoing research, scientific discoveries and developments in sickle cell disease.</p>
-<a href="https://www.nhlbi.nih.gov/research/sickle-cell-disease" target="_blank">Explore NIH research →</a>
-</div>
-
-<div class="card">
-<h3>04. Research Library</h3>
-<p>Explore educational materials and scientific resources created for people interested in sickle cell disease.</p>
-<a href="https://www.genome.gov/research-at-nhgri/Projects/Democratizing-Education/hcproviders-sickle-cell-disease" target="_blank">Visit research library →</a>
-</div>
-
-</div>
-
-<div class="card" style="margin-top:25px">
-<h3>A Question to Think About</h3>
-<p>If sickle cell disease is caused by a genetic mutation, could changing how a gene works help treat the disease?</p>
-<p>Explore gene editing and try to explain the science in your own words.</p>
-</div>
-
+<section class="section" id="about">
+    <h2>Welcome to GENEQUEST</h2>
+    <p class="intro">
+        A student-led biology platform exploring genetics,
+        molecular biology and scientific discoveries.
+        Our goal is to make complex biological ideas easier to understand.
+    </p>
 </section>
+
+<section class="section" id="explore">
+    <h2>Explore Biology</h2>
+    <p class="intro">Start with a question. Follow the science.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🧬 Genetics Lab</h3>
+            <p>Explore DNA, genes, mutations and inheritance.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔬 Disease Explorer</h3>
+            <p>Understand the biology behind genetic disorders.</p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Research Corner</h3>
+            <p>Read about scientific studies and discoveries.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section featured" id="research">
+    <h2>Featured Project</h2>
+
+    <div class="project">
+        <h3>Sickle Cell Disease: Understanding the Genetic Connection</h3>
+        <p>
+            How can a tiny change in DNA affect haemoglobin?
+            Explore the relationship between the HBB gene,
+            haemoglobin and sickle cell disease.
+        </p>
+        <a href="#about">Project introduction coming soon →</a>
+    </div>
+</section>
+
+<footer>
+    <p>GENEQUEST | Exploring Biology, One Question at a Time.</p>
+    <p>Student-led educational project</p>
+</footer>
 
 </body>
 </html>
