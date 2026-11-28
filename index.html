@@ -1,120 +1,37 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Understanding Sickle Cell</title>
-<style>
-* {box-sizing:border-box}
-body {
- margin:0;
- font-family:Arial,sans-serif;
- background:#f7f8fc;
- color:#20243a;
-}
-header {
- background:#182747;
- color:white;
- padding:22px 8%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
-}
-header a {color:white;text-decoration:none;margin:10px}
-.hero {
- padding:85px 10%;
- background:#e7edfa;
- text-align:center;
-}
-.hero h1 {font-size:42px;color:#182747}
-.hero p {font-size:18px;line-height:1.7}
-button {
- background:#263e70;color:white;border:0;
- padding:14px 24px;border-radius:7px;
- cursor:pointer;font-size:16px;
-}
-section {padding:55px 10%;line-height:1.8}
-h2 {color:#263e70}
-.cards {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-.card {
- background:white;padding:24px;border-radius:12px;
- box-shadow:0 3px 15px #00000010;
-}
-footer {
- background:#182747;color:white;
- text-align:center;padding:25px;
-}
-</style>
-</head>
-<body>
+<section id="inheritance">
+<h2>Understanding Genetic Inheritance</h2>
+<p>Sickle cell disease follows an autosomal recessive inheritance pattern. A person generally needs two copies of the HbS variant to have sickle cell disease.</p>
 
-<header>
-<strong>GENETICS EXPLORER</strong>
-<nav>
-<a href="#about">About</a>
-<a href="#science">The Science</a>
-<a href="#learn">Explore</a>
-</nav>
-</header>
+<h3>Explore: How can it be inherited?</h3>
+<p>Imagine both parents carry one normal haemoglobin allele (A) and one sickle haemoglobin allele (S).</p>
 
-<div class="hero">
-<h1>Understanding Sickle Cell Disease</h1>
-<p>Exploring the connection between genes, mutations and human health.</p>
-<a href="#about"><button>Start Exploring Now</button></a>
-</div>
-
-<section id="about">
-<h2>What is Sickle Cell Disease?</h2>
-<p>Sickle cell disease is an inherited genetic disorder affecting haemoglobin, the protein in red blood cells responsible for carrying oxygen throughout the body.</p>
-<p>It is associated with the production of abnormal haemoglobin called haemoglobin S (HbS), which can cause red blood cells to become rigid and sickle-shaped.</p>
-</section>
-
-<section id="science">
-<h2>The Science Behind It</h2>
 <div class="cards">
 <div class="card">
-<h3>01. The Gene</h3>
-<p>The HBB gene provides instructions for making the beta-globin protein, a component of haemoglobin.</p>
+<h3>Parent 1</h3>
+<p>AS — Carrier</p>
 </div>
 <div class="card">
-<h3>02. The Mutation</h3>
-<p>A single nucleotide substitution in the HBB gene causes the sixth amino acid in the beta-globin chain to change from glutamic acid to valine.</p>
-</div>
-<div class="card">
-<h3>03. The Effect</h3>
-<p>This produces haemoglobin S, which can polymerise under low-oxygen conditions and alter red blood cell shape.</p>
+<h3>Parent 2</h3>
+<p>AS — Carrier</p>
 </div>
 </div>
-</section>
 
-<section id="learn">
-<h2>Explore and Learn</h2>
+<h3>Possible combinations</h3>
 <div class="cards">
 <div class="card">
-<h3>Genetic Inheritance</h3>
-<p>Discover how sickle cell disease is inherited from parents.</p>
+<h3>AA</h3>
+<p>25% — Neither sickle cell disease nor carrier status.</p>
 </div>
 <div class="card">
-<h3>Research Corner</h3>
-<p>Explore scientific discoveries and ongoing research.</p>
+<h3>AS</h3>
+<p>50% — Sickle cell trait (carrier).</p>
 </div>
 <div class="card">
-<h3>Test Your Knowledge</h3>
-<p>Challenge yourself with questions about genetics and mutations.</p>
+<h3>SS</h3>
+<p>25% — Sickle cell disease.</p>
 </div>
 </div>
+
+<p><strong>Important:</strong> These are probabilities for each pregnancy, not predictions of what will happen in a family. Other haemoglobin variants can also affect inheritance.</p>
 </section>
-
-<footer>
-<p>Genetics Explorer | Learn. Question. Discover.</p>
-<p>Educational project. Information should be verified using scientific sources.</p>
-</footer>
-
-</body>
-</html>
