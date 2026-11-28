@@ -32,6 +32,38 @@
 <p>25% — Sickle cell disease.</p>
 </div>
 </div>
+<h3>Interactive Punnett Square</h3>
+<p>Both parents have AS genotypes. Select a combination:</p>
 
+<div class="cards">
+<button onclick="showResult('AA')">A + A</button>
+<button onclick="showResult('AS')">A + S</button>
+<button onclick="showResult('SA')">S + A</button>
+<button onclick="showResult('SS')">S + S</button>
+</div>
+
+<div class="card">
+<p id="gene-result">Select a combination.</p>
+</div>
 <p><strong>Important:</strong> These are probabilities for each pregnancy, not predictions of what will happen in a family. Other haemoglobin variants can also affect inheritance.</p>
 </section>
+
+<!-- Your first interactive buttons code ends here -->
+
+</section>
+
+<script>
+function showResult(cell) {
+const results = {
+AA: "AA — Neither sickle cell trait nor disease.",
+AS: "AS — Sickle cell trait.",
+SA: "AS — Sickle cell trait.",
+SS: "SS — Sickle cell disease."
+};
+
+document.getElementById("gene-result").innerText = results[cell];
+}
+</script>
+
+</body>
+</html>
