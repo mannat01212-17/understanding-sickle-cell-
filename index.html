@@ -976,5 +976,79 @@ function nextQuizQuestion() {
 
 showQuizQuestion();
 </script>
+<!-- GENEQUEST COMMUNITY DISCUSSION BOARD -->
+<section id="genequest-community" style="padding:60px 20px; background:#f0f7f5; text-align:center;">
+
+  <h2>Community Discussion Board</h2>
+  <p>Share your biology questions, ideas and discoveries with other curious learners.</p>
+
+  <div style="max-width:650px; margin:30px auto; background:white; padding:25px; border-radius:15px;">
+
+    <input
+      type="text"
+      id="genequest-name"
+      placeholder="Your name or nickname"
+      style="width:100%; padding:12px; margin-bottom:15px; box-sizing:border-box;"
+    >
+
+    <textarea
+      id="genequest-message"
+      placeholder="Write your biology question or idea..."
+      rows="4"
+      style="width:100%; padding:12px; box-sizing:border-box;"
+    ></textarea>
+
+    <button onclick="genequestAddPost()"
+      style="margin-top:15px; padding:12px 25px; background:#167d68; color:white; border:none; border-radius:8px; cursor:pointer;">
+      Share Post
+    </button>
+
+    <p id="genequest-feedback" aria-live="polite"></p>
+  </div>
+
+  <div id="genequest-posts" style="max-width:650px; margin:auto; text-align:left;">
+    <h3>Recent Discussions</h3>
+    <p id="genequest-empty">No discussions yet. Be the first to share!</p>
+  </div>
+
+</section>
+
+<script>
+function genequestAddPost() {
+  const nameInput = document.getElementById("genequest-name");
+  const messageInput = document.getElementById("genequest-message");
+  const feedback = document.getElementById("genequest-feedback");
+  const posts = document.getElementById("genequest-posts");
+
+  const name = nameInput.value.trim();
+  const message = messageInput.value.trim();
+
+  if (!name || !message) {
+    feedback.textContent = "Please enter your name and a message.";
+    return;
+  }
+
+  const emptyMessage = document.getElementById("genequest-empty");
+  if (emptyMessage) emptyMessage.remove();
+
+  const post = document.createElement("div");
+  post.style.cssText = "background:white; padding:18px; margin:15px 0; border-radius:10px; border-left:4px solid #167d68;";
+
+  const author = document.createElement("strong");
+  author.textContent = name;
+
+  const content = document.createElement("p");
+  content.textContent = message;
+
+  post.appendChild(author);
+  post.appendChild(content);
+  posts.appendChild(post);
+
+  nameInput.value = "";
+  messageInput.value = "";
+  feedback.textContent = "Your post has been added!";
+}
+</script>
+
 </body>
 </html>
