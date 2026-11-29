@@ -797,6 +797,184 @@ genequestCalculate();
             </p>
         </div>
     </div>
+</section><!-- BIOLOGY QUIZ ZONE -->
+<section id="quiz-zone" style="
+    padding:70px 8%;
+    background:#eaf2fb;
+    color:#142b50;
+">
+    <div style="text-align:center; margin-bottom:35px;">
+        <p style="color:#4385c5; letter-spacing:2px; font-weight:bold;">
+            TEST YOUR KNOWLEDGE
+        </p>
+        <h2 style="font-size:2.3rem;">Biology Quiz Zone</h2>
+        <p>Challenge yourself with a few genetics questions.</p>
+    </div>
+
+    <div style="
+        max-width:650px;
+        margin:auto;
+        background:white;
+        padding:30px;
+        border-radius:18px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.07);
+    ">
+        <div id="quiz-question" style="font-size:1.2rem; font-weight:bold;">
+            1. Which molecule carries genetic information?
+        </div>
+
+        <div id="quiz-options" style="margin-top:20px;">
+            <button onclick="quizAnswer(0)" class="quiz-option">A. Protein</button>
+            <button onclick="quizAnswer(1)" class="quiz-option">B. DNA</button>
+            <button onclick="quizAnswer(2)" class="quiz-option">C. Lipid</button>
+            <button onclick="quizAnswer(3)" class="quiz-option">D. Glucose</button>
+        </div>
+
+        <p id="quiz-feedback" style="font-weight:bold; margin-top:20px;"></p>
+
+        <button id="quiz-next" onclick="nextQuizQuestion()" style="
+            display:none;
+            background:#2878bd;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            cursor:pointer;
+        ">Next Question →</button>
+
+        <p id="quiz-score" style="margin-top:20px; color:#52647c;">
+            Question 1 of 5
+        </p>
+    </div>
 </section>
+
+<style>
+.quiz-option {
+    display:block;
+    width:100%;
+    text-align:left;
+    margin:10px 0;
+    padding:13px;
+    border:1px solid #dce5ef;
+    border-radius:8px;
+    background:#f7faff;
+    color:#142b50;
+    cursor:pointer;
+}
+.quiz-option:hover {
+    background:#e2efff;
+}
+</style>
+
+<script>
+const quizQuestions = [
+    {
+        question:"1. Which molecule carries genetic information?",
+        options:["Protein","DNA","Lipid","Glucose"],
+        answer:1
+    },
+    {
+        question:"2. Which gene is associated with sickle cell disease?",
+        options:["HBB","INS","TP53","CFTR"],
+        answer:0
+    },
+    {
+        question:"3. What does DNA stand for?",
+        options:[
+            "Deoxyribonucleic acid",
+            "Dynamic nuclear acid",
+            "Double nitrogen acid",
+            "Deoxyribose natural acid"
+        ],
+        answer:0
+    },
+    {
+        question:"4. Which molecule helps carry genetic instructions from DNA?",
+        options:["Glucose","RNA","Lipids","Water"],
+        answer:1
+    },
+    {
+        question:"5. What is a mutation?",
+        options:[
+            "A type of cell",
+            "A change in DNA sequence",
+            "A type of protein",
+            "A chromosome pair"
+        ],
+        answer:1
+    }
+];
+
+let quizCurrent = 0;
+let quizPoints = 0;
+let quizLocked = false;
+
+function showQuizQuestion() {
+    const q = quizQuestions[quizCurrent];
+    document.getElementById("quiz-question").textContent = q.question;
+
+    const options = document.getElementById("quiz-options");
+    options.innerHTML = "";
+
+    q.options.forEach((option,index) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.textContent = String.fromCharCode(65+index) + ". " + option;
+        button.onclick = () => quizAnswer(index);
+        options.appendChild(button);
+    });
+
+    document.getElementById("quiz-feedback").textContent = "";
+    document.getElementById("quiz-next").style.display = "none";
+    document.getElementById("quiz-score").textContent =
+        "Question " + (quizCurrent+1) + " of " + quizQuestions.length;
+
+    quizLocked = false;
+}
+
+function quizAnswer(selected) {
+    if (quizLocked) return;
+    quizLocked = true;
+
+    const correct = quizQuestions[quizCurrent].answer;
+    const feedback = document.getElementById("quiz-feedback");
+
+    if (selected === correct) {
+        quizPoints++;
+        feedback.textContent = "Correct! Well done.";
+        feedback.style.color = "green";
+    } else {
+        feedback.textContent =
+            "Not quite! Correct answer: " +
+            quizQuestions[quizCurrent].options[correct];
+        feedback.style.color = "#c0392b";
+    }
+
+    document.getElementById("quiz-next").style.display = "inline-block";
+    document.getElementById("quiz-next").textContent =
+        quizCurrent === quizQuestions.length-1 ? "See My Score" : "Next Question →";
+}
+
+function nextQuizQuestion() {
+    quizCurrent++;
+
+    if (quizCurrent >= quizQuestions.length) {
+        document.getElementById("quiz-question").textContent =
+            "Quiz completed!";
+        document.getElementById("quiz-options").innerHTML = "";
+        document.getElementById("quiz-feedback").textContent =
+            "You scored " + quizPoints + " out of " + quizQuestions.length + "!";
+        document.getElementById("quiz-feedback").style.color = "#2878bd";
+        document.getElementById("quiz-next").style.display = "none";
+        document.getElementById("quiz-score").textContent =
+            "Great effort! Keep exploring biology.";
+        return;
+    }
+
+    showQuizQuestion();
+}
+
+showQuizQuestion();
+</script>
 </body>
 </html>
