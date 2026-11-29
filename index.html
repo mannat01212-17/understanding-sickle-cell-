@@ -412,5 +412,249 @@
 
 <!-- END OF SICKLE CELL DISEASE EXPLORER -->
 
+<!-- INTERACTIVE GENETIC INHERITANCE CALCULATOR -->
+
+<section id="inheritance-tool" style="
+    padding:70px 8%;
+    background:#f5f7fb;
+    color:#172b4d;
+">
+
+    <h2 style="text-align:center;font-size:30px;">
+        Interactive Genetics Lab
+    </h2>
+
+    <p style="
+        text-align:center;
+        max-width:650px;
+        margin:12px auto 30px;
+        color:#53647a;
+    ">
+        Explore how haemoglobin alleles can be passed
+        from parents to their children.
+    </p>
+
+    <div style="
+        max-width:750px;
+        margin:auto;
+        background:white;
+        padding:30px;
+        border-radius:16px;
+        box-shadow:0 8px 25px rgba(20,40,70,0.05);
+    ">
+
+        <h3 style="color:#174c62;">
+            Select Parent Genotypes
+        </h3>
+
+        <p style="color:#53647a;margin:10px 0 20px;">
+            Choose a genotype for each parent.
+        </p>
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+            gap:20px;
+        ">
+
+            <div>
+                <label for="parentOne" style="font-weight:bold;">
+                    Parent 1
+                </label>
+
+                <select id="parentOne" style="
+                    display:block;
+                    width:100%;
+                    padding:12px;
+                    margin-top:8px;
+                    border:1px solid #ccd8e3;
+                    border-radius:8px;
+                    background:white;
+                ">
+                    <option value="AA">AA</option>
+                    <option value="AS" selected>AS</option>
+                    <option value="SS">SS</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="parentTwo" style="font-weight:bold;">
+                    Parent 2
+                </label>
+
+                <select id="parentTwo" style="
+                    display:block;
+                    width:100%;
+                    padding:12px;
+                    margin-top:8px;
+                    border:1px solid #ccd8e3;
+                    border-radius:8px;
+                    background:white;
+                ">
+                    <option value="AA">AA</option>
+                    <option value="AS" selected>AS</option>
+                    <option value="SS">SS</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button onclick="genequestCalculate()" style="
+            margin-top:25px;
+            padding:13px 25px;
+            background:#174c62;
+            color:white;
+            border:none;
+            border-radius:25px;
+            cursor:pointer;
+            font-size:15px;
+            font-weight:bold;
+        ">
+            Calculate Inheritance
+        </button>
+
+        <div id="genequestResults" aria-live="polite" style="
+            margin-top:30px;
+            display:none;
+        ">
+
+            <h3 style="color:#174c62;">
+                Your Punnett Square
+            </h3>
+
+            <div id="genequestSquare" style="
+                display:grid;
+                grid-template-columns:repeat(3,1fr);
+                gap:8px;
+                margin:20px 0;
+                text-align:center;
+            "></div>
+
+            <h3 style="color:#174c62;margin-top:25px;">
+                Possible Outcomes
+            </h3>
+
+            <div id="genequestProbabilities" style="
+                margin-top:15px;
+            "></div>
+
+            <div style="
+                background:#eaf3f5;
+                padding:18px;
+                border-radius:10px;
+                margin-top:25px;
+            ">
+                <strong>Scientific note</strong>
+                <p style="margin-top:8px;color:#53647a;">
+                    These percentages represent probabilities
+                    for each pregnancy. They are not predictions
+                    of a particular child's genotype.
+                    This calculator illustrates the simplified
+                    AA, AS and SS inheritance model.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+function genequestCalculate() {
+
+    const p1 = document.getElementById("parentOne").value;
+    const p2 = document.getElementById("parentTwo").value;
+
+    const alleles1 = p1.split("");
+    const alleles2 = p2.split("");
+
+    const outcomes = [];
+
+    for (let i = 0; i < 2; i++) {
+        for (let j = 0; j < 2; j++) {
+
+            const result = [alleles1[i], alleles2[j]]
+                .sort()
+                .join("");
+
+            outcomes.push(result);
+        }
+    }
+
+    const counts = {
+        AA: outcomes.filter(x => x === "AA").length,
+        AS: outcomes.filter(x => x === "AS").length,
+        SS: outcomes.filter(x => x === "SS").length
+    };
+
+    const square = document.getElementById("genequestSquare");
+
+    const cellStyle = `
+        background:#eaf3f5;
+        padding:15px 5px;
+        border-radius:8px;
+        font-weight:bold;
+        color:#174c62;
+    `;
+
+    square.innerHTML = `
+        <div style="${cellStyle}">Alleles</div>
+        <div style="${cellStyle}">${alleles2[0]}</div>
+        <div style="${cellStyle}">${alleles2[1]}</div>
+
+        <div style="${cellStyle}">${alleles1[0]}</div>
+        <div style="${cellStyle}">${outcomes[0]}</div>
+        <div style="${cellStyle}">${outcomes[1]}</div>
+
+        <div style="${cellStyle}">${alleles1[1]}</div>
+        <div style="${cellStyle}">${outcomes[2]}</div>
+        <div style="${cellStyle}">${outcomes[3]}</div>
+    `;
+
+    const probabilities = document.getElementById(
+        "genequestProbabilities"
+    );
+
+    const labels = {
+        AA: "Usual haemoglobin genotype",
+        AS: "Sickle cell trait",
+        SS: "Sickle cell disease"
+    };
+
+    probabilities.innerHTML = "";
+
+    ["AA", "AS", "SS"].forEach(genotype => {
+
+        const percentage = counts[genotype] * 25;
+
+        const item = document.createElement("div");
+
+        item.style.cssText = `
+            padding:14px;
+            margin-bottom:12px;
+            background:#f5f7fb;
+            border-radius:9px;
+        `;
+
+        item.innerHTML = `
+            <strong>${genotype} — ${percentage}%</strong>
+            <p style="color:#53647a;margin-top:4px;">
+                ${labels[genotype]}
+            </p>
+        `;
+
+        probabilities.appendChild(item);
+
+    });
+
+    document.getElementById("genequestResults").style.display = "block";
+}
+
+genequestCalculate();
+</script>
+
+<!-- END OF INTERACTIVE GENETICS LAB -->
+
 </body>
 </html>
